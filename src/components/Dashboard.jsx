@@ -30,15 +30,17 @@ function Dashboard() {
   };
 
   return (
-<div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
-  <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-    
-    <h1 className="text-3xl font-bold text-center text-slate-800 mb-8">
+<div className="min-h-screen bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 flex items-center justify-center p-6">
+  <div className="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl p-8 shadow-2xl">
+
+    <h1 className="text-3xl font-extrabold text-center
+                   bg-gradient-to-r from-purple-600 to-blue-600
+                   bg-clip-text text-transparent">
       DASHBOARD SANTRI
     </h1>
 
-    <label className="block text-sm font-medium text-slate-700 mb-2">
-      Nama Santri :
+    <label className="block mt-8 mb-2 font-semibold text-gray-700">
+      Nama Santri
     </label>
 
     <input
@@ -46,51 +48,45 @@ function Dashboard() {
       value={nama}
       onChange={handleNamaChange}
       placeholder="Masukkan nama..."
-      className="w-full px-4 py-3 border border-slate-300 rounded-lg 
-                 outline-none focus:ring-2 focus:ring-blue-500 
-                 focus:border-blue-500 transition"
+      className="w-full px-4 py-3 rounded-xl border border-gray-200
+                 focus:outline-none focus:ring-2 focus:ring-purple-500"
     />
 
-    <h2 className="text-xl font-semibold text-slate-800 mt-6">
-      Halo, <span className="text-blue-600">{nama}</span>
+    <h2 className="text-xl font-semibold mt-6 text-gray-800">
+      Halo, <span className="text-purple-600">{nama}</span>
     </h2>
 
-    <div className="mt-6 bg-slate-50 rounded-xl p-5 text-center">
-      <p className="text-sm text-slate-500">
-        Angka
-      </p>
+    <div className="mt-6 text-center bg-gradient-to-r
+                    from-purple-50 to-blue-50
+                    rounded-2xl p-6">
+      <p className="text-gray-500">Angka</p>
 
-      <p className="text-5xl font-bold text-blue-600 mt-2">
+      <p className="text-6xl font-black text-purple-600">
         {angka}
       </p>
     </div>
 
     <button
       onClick={tambahAngka}
-      className="w-full mt-5 bg-blue-600 hover:bg-blue-700 
-                 text-white font-semibold py-3 rounded-lg 
-                 transition duration-200 active:scale-95"
+      className="w-full mt-5 py-3 rounded-xl
+                 bg-gradient-to-r from-purple-600 to-blue-600
+                 text-white font-bold
+                 hover:scale-[1.02] transition"
     >
-      Tambah
+      + Tambah Angka
     </button>
 
-    <div className="mt-6">
-      <h3 className="font-semibold text-slate-700">
-        Status:
-      </h3>
-
-      <p
-        className={`mt-2 p-3 rounded-lg text-sm ${
-          status
-            ? "bg-green-100 text-green-700"
-            : "bg-yellow-100 text-yellow-700"
-        }`}
-      >
-        {status
-          ? "Angka sudah berubah."
-          : "Belum ada perubahan angka."}
-      </p>
-    </div>
+    <p
+      className={`mt-5 p-3 rounded-xl text-center font-medium ${
+        status
+          ? "bg-green-100 text-green-600"
+          : "bg-orange-100 text-orange-600"
+      }`}
+    >
+      {status
+        ? "Angka sudah berubah."
+        : "Belum ada perubahan angka."}
+    </p>
 
   </div>
 </div>  );
