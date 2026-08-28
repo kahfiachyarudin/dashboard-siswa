@@ -15,10 +15,8 @@ function Dashboard() {
     if (angka > 0) {
       setStatus(true);
     }
-  }, [angka]);
-
-  useEffect(() => {
     document.title = `Angka: ${angka}`;
+    
   }, [angka]);
 
   const tambahAngka = () => {
